@@ -244,7 +244,7 @@ async def login(payload: LoginRequest, response: Response):
 
 
 @api_router.post("/auth/logout")
-async def logout(response: Response, user=Depends(get_current_user)):
+async def logout(response: Response):
     clear_auth_cookies(response)
     return {"success": True}
 

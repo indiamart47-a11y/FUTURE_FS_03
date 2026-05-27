@@ -1,0 +1,135 @@
+{
+  "theme": "dark",
+  "archetype": "5 (Luxury)",
+  "design_philosophy": {
+    "core_principles": [
+      "Emotion First: Every design decision maps to a premium, cinematic feel.",
+      "Negative Space: Value empty areas; use generous spacing (p-8 to p-32) to spotlight content.",
+      "Contrast over Saturation: Rely on lighting, texture, and glassmorphism rather than flat bright colors.",
+      "Asymmetry: Use bento grids and offset alignment to create tension and interest on marketing pages."
+    ],
+    "anti_patterns": [
+      "Avoid 'Inter' everywhere. Do not use generic sans for headings.",
+      "Avoid purple/teal generic tech gradients.",
+      "Avoid 100% full screen gradients. Use texture and soft lighting.",
+      "Avoid completely transparent backgrounds under content; use glassmorphism with blur and borders."
+    ]
+  },
+  "colors": {
+    "primary": {
+      "hex": "#FFFFFF",
+      "description": "Pure white for high-contrast primary text and main CTAs."
+    },
+    "background": {
+      "base": "#0A0A0C",
+      "surface": "#121214",
+      "surface_glass": "rgba(255, 255, 255, 0.03)",
+      "description": "Deep obsidian base. Tinted grey, not pure black, for depth."
+    },
+    "accents": {
+      "subtle": "#27272A",
+      "glow": "rgba(255, 255, 255, 0.15)",
+      "border": "rgba(255, 255, 255, 0.08)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Cabinet Grotesk, sans-serif",
+      "weights": ["300", "700", "900"],
+      "tracking": "tracking-tight",
+      "usage_rules": "Use Light for elegance, Black for impact. Never use Regular weight for large headings."
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "tracking": "tracking-normal",
+      "usage_rules": "Highly readable, structured."
+    },
+    "labels": {
+      "styles": "uppercase, tracking-[0.2em], text-xs, font-medium"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl",
+      "h3": "text-xl sm:text-2xl",
+      "body": "text-base",
+      "small": "text-sm"
+    }
+  },
+  "layout_and_spacing": {
+    "marketing_pages": {
+      "grid": "Bento Grid Protocol Mode A (Tetris Grid). grid-cols-1 md:grid-cols-12, wide gaps (gap-8, gap-12). Asymmetrical spans.",
+      "hero_overlay": "bg-black/40 with gradient to transparent. Never fully obscure image.",
+      "spacing": "Generous (p-12, p-24, py-32)."
+    },
+    "dashboard": {
+      "grid": "Control Room Grid. grid-cols-1 md:grid-cols-4. Tight gaps (gap-4, gap-6).",
+      "spacing": "Dense, exact utilization of space. Cardless or max 8px radius."
+    }
+  },
+  "components_and_surfaces": {
+    "glassmorphism": {
+      "usage": "Sticky headers, floating navs, featured service cards.",
+      "styles": "bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+    },
+    "cards": {
+      "marketing": "Glassmorphism or Flat Solid with 1px border. Hover: -translate-y-1, border-white/20.",
+      "dashboard": "Flat, 1px subtle border (border-border), no shadow."
+    },
+    "buttons": {
+      "primary": "bg-white text-black hover:bg-zinc-200 transition-colors rounded-none or rounded-sm font-medium px-8 py-3",
+      "secondary": "bg-transparent border border-white/20 text-white hover:border-white/50 transition-colors rounded-none or rounded-sm px-8 py-3"
+    },
+    "libraries_to_use": [
+      "framer-motion (for scroll reveals and micro-interactions)",
+      "lucide-react (for dashboard and general icons)",
+      "@phosphor-icons/react (for premium marketing icons if lucide isn't sufficient)",
+      "lenis (for smooth scrolling on marketing site)"
+    ]
+  },
+  "media_and_images": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/fb7c535b-ac6d-428d-be4e-3f06dd5a3b33/images/156780a6682b30fb61532d2c8242271da13255eea823d49404d935963c7ed300.png",
+      "description": "High-end abstract 3D fluid glass morphing shapes. Dark cinematic lighting. Use behind the main hero text with a subtle overlay."
+    },
+    "dashboard_mockup": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/fb7c535b-ac6d-428d-be4e-3f06dd5a3b33/images/91a83f9ccba2f2df7affa68776fc3ee104d84b7e398cdeb4a94643b56c298027.png",
+      "description": "Cinematic dark mode dashboard UI mockup floating in 3D space. Use in the services or 'Why Choose Us' section to illustrate platform capabilities."
+    },
+    "portfolio_1": {
+      "url": "https://images.pexels.com/photos/12936940/pexels-photo-12936940.jpeg",
+      "description": "Sleek laptop blank screen mockup. Great for portfolio project 1."
+    },
+    "portfolio_2": {
+      "url": "https://images.unsplash.com/photo-1697292859784-c319e612ea15",
+      "description": "Cell phone mockup. Great for portfolio project 2 (mobile)."
+    },
+    "team_photo_1": {
+      "url": "https://images.pexels.com/photos/6322366/pexels-photo-6322366.jpeg",
+      "description": "Two creative professionals. Use in the About Us team section."
+    },
+    "team_photo_2": {
+      "url": "https://images.unsplash.com/photo-1664817559603-3831ba34c112",
+      "description": "Group of people on stage. Use for team or company culture section."
+    },
+    "usage_rules": "Never use placeholder images. Images must have object-cover and max-height constraints on mobile."
+  },
+  "testing_and_accessibility": {
+    "data_testid": "All interactive elements must include data-testid attribute formatted as kebab-case, role-based.",
+    "contrast": "Ensure minimum 4.5:1 contrast ratio. Use text-shadow over images.",
+    "motion": "Respect prefers-reduced-motion."
+  },
+  "instructions_to_main_agent": [
+    "Build the marketing site with a bento grid structure, utilizing Framer Motion for scroll effects.",
+    "Implement Shadcn for the CRM dashboard, heavily modifying default styling to remove the 'Vercel look' and align with the deep obsidian dark theme.",
+    "Ensure dark/light mode toggle works but defaults to Dark mode.",
+    "Use raw HTML/Tailwind for marketing complex sections, do not rely on Shadcn Card wrappers there.",
+    "Add 'data-testid' to all buttons, links, and forms.",
+    "Do not use generic Inter font for headings; import and use Cabinet Grotesk or similar Display font."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "summary": "Backend regression suite for Luma Studio mini-CRM. 32/32 pytest tests pass against the public preview URL. Covered: health, auth (login/me/logout/cookies/invalid creds), public lead create (with validation), admin auth enforcement (401), list + filter + search, stats shape & math, status update (valid/invalid/bad-id/not-found), notes add+delete (with bad-id & not-found), lead delete (with bad-id & not-found), invalid ObjectId on GET. httpOnly access_token and refresh_token cookies verified. Bcrypt hash format confirmed ($2b$ via bcrypt.gensalt()). seed_admin updates existing admin on password change.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/leads?status=<invalid>", "issue": "Invalid status values are silently ignored (returns all leads) instead of 400. Acceptable, but worth documenting."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "No brute-force / rate-limit on /api/auth/login — playbook recommends lockout after 5 fails. Current implementation has no throttling; consider adding (e.g., slowapi or per-IP/email counter in Mongo).",
+    "CORS allow_origins in /app/backend/.env points to '832c0843-...preview.emergentagent.com' but the active frontend URL is 'agency-elite-portal.preview.emergentagent.com'. Browser requests with credentials from the real frontend will fail CORS. Update CORS_ORIGINS in backend/.env to include the current REACT_APP_BACKEND_URL host.",
+    "POST /api/auth/logout currently requires authentication (Depends(get_current_user)). If cookies are missing/expired the client cannot log out cleanly (gets 401). Consider making logout idempotent and unauthenticated.",
+    "Refresh token endpoint /api/auth/refresh returns 401 for InvalidTokenError but not for ExpiredSignatureError (caught by InvalidTokenError parent OK). Cookie max_age for refresh = 7d but token exp = 7d — fine, but the rotation flow (new refresh on refresh) is not implemented; mild risk.",
+    "seed_admin only rotates password if env password differs; does not update role/email if changed in env — acceptable but document.",
+    "GET /api/leads has no pagination (.to_list(length=1000)); with growth >1k leads, results will be silently truncated. Add skip/limit query params.",
+    "Email is silently lowercased on lead create but case-preserved name; document this in API contract or echo back original casing if required."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/__init__.py"
+  ],
+  "success_rate": {"backend": "100% (32/32)", "frontend": "not tested (skipped per request)"},
+  "test_credentials": "admin@lumastudio.com / Admin@12345 (from /app/memory/test_credentials.md). Login verified, httpOnly cookies set correctly.",
+  "seed_data_creation": "Tests create TEST_-prefixed leads via public POST /api/leads and clean them up via DELETE in fixture teardown. Persistent test leads should be 0 after the run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend is solid; all 32 endpoints pass. For frontend testing, note CORS_ORIGINS mismatch may block browser-based cookie auth from the live preview URL — verify or update backend/.env CORS_ORIGINS to include 'https://agency-elite-portal.preview.emergentagent.com' before running Playwright tests. Use REACT_APP_BACKEND_URL env var for BASE_URL.",
+  "rca of the issue": "N/A — no functional bugs found."
+}
